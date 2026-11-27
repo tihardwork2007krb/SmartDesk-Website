@@ -1,451 +1,572 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Download SmartDesk Invoice Generator, a free Windows desktop application for creating, managing and printing invoices.">
-  <meta name="theme-color" content="#101d3a">
-  <title>SmartDesk Invoice Generator | Official Website</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Discover useful software and desktop applications on SmartDesk. Explore free software, developer submissions and featured applications.">
+<meta name="theme-color" content="#101d3a">
+<title>SmartDesk - Software & Downloads</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<style>
+:root {
+  --navy:#101d3a;
+  --blue:#3158a6;
+  --cyan:#5dc5d7;
+  --ink:#17233d;
+  --muted:#6c7890;
+  --bg:#f6f8fc;
+  --white:#ffffff;
+  --border:#e5eaf2;
+}
 
-    html {
-      scroll-behavior: smooth;
-    }
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  line-height:1.6;
+}
+.container {width:min(1120px,91%);margin:auto}
 
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #f7f9fc;
-      color: #17233d;
-      line-height: 1.6;
-    }
+header {
+  background:var(--navy);
+  color:white;
+  padding:19px 0;
+  position:sticky;
+  top:0;
+  z-index:10;
+}
+nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo {font-size:27px;font-weight:800;letter-spacing:-1px}
+.logo span {color:var(--cyan)}
+.nav-links {display:flex;gap:25px;flex-wrap:wrap}
+.nav-links a {
+  color:#e4eaf4;
+  text-decoration:none;
+  font-size:14px;
+}
+.nav-links a:hover {color:var(--cyan)}
 
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
+.hero {
+  background:linear-gradient(135deg,#101d3a,#234b80);
+  color:white;
+  text-align:center;
+  padding:95px 20px 90px;
+}
+.eyebrow {
+  display:inline-block;
+  border:1px solid #5d86ae;
+  color:#8de5ef;
+  border-radius:30px;
+  padding:7px 17px;
+  font-size:12px;
+  font-weight:bold;
+  letter-spacing:1px;
+  margin-bottom:22px;
+}
+.hero h1 {
+  font-size:clamp(37px,6vw,60px);
+  line-height:1.12;
+  margin-bottom:20px;
+}
+.hero h1 span {color:var(--cyan)}
+.hero p {
+  max-width:660px;
+  margin:0 auto 30px;
+  color:#d5e1f1;
+  font-size:17px;
+}
+.btn {
+  display:inline-block;
+  background:var(--cyan);
+  color:var(--navy);
+  padding:13px 23px;
+  border-radius:7px;
+  text-decoration:none;
+  font-weight:bold;
+  border:0;
+  cursor:pointer;
+  transition:.2s;
+}
+.btn:hover {background:#91e5ed;transform:translateY(-2px)}
+.btn-outline {
+  background:transparent;
+  border:1px solid #91a9c8;
+  color:white;
+}
+.btn-outline:hover {color:var(--navy)}
+.hero-actions {
+  display:flex;
+  justify-content:center;
+  gap:13px;
+  flex-wrap:wrap;
+}
 
-    header {
-      background: #101d3a;
-      color: white;
-      padding: 20px 0;
-    }
+section {padding:70px 0}
+.section-heading {text-align:center;margin-bottom:35px}
+.section-heading h2 {
+  font-size:32px;
+  color:var(--navy);
+  margin-bottom:9px;
+}
+.section-heading p {color:var(--muted)}
 
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+.search-area {
+  max-width:660px;
+  margin:0 auto 35px;
+}
+.search-box {
+  width:100%;
+  border:1px solid #dce3ed;
+  border-radius:9px;
+  padding:16px 18px;
+  font-size:15px;
+  outline:none;
+  background:white;
+}
+.search-box:focus {border-color:var(--blue)}
+.categories {
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-bottom:30px;
+}
+.category {
+  border:1px solid var(--border);
+  background:white;
+  color:var(--ink);
+  border-radius:30px;
+  padding:9px 17px;
+  cursor:pointer;
+  font-size:13px;
+}
+.category.active,.category:hover {
+  background:var(--navy);
+  color:white;
+  border-color:var(--navy);
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: 800;
-      letter-spacing: -1px;
-    }
+.software-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.software-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:12px;
+  overflow:hidden;
+  transition:.2s;
+}
+.software-card:hover {
+  transform:translateY(-4px);
+  box-shadow:0 12px 30px rgba(16,29,58,.08);
+}
+.card-top {
+  height:145px;
+  background:linear-gradient(135deg,#eaf1fb,#dcebf4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--navy);
+  font-size:48px;
+}
+.card-body {padding:22px}
+.card-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:8px;
+  margin-bottom:12px;
+}
+.tag {
+  display:inline-block;
+  background:#eaf5f7;
+  color:#176b79;
+  padding:4px 10px;
+  border-radius:20px;
+  font-size:11px;
+  font-weight:bold;
+}
+.tag.featured {background:#fff2d9;color:#8c5a08}
+.card-body h3 {font-size:20px;color:var(--navy);margin-bottom:8px}
+.card-body p {font-size:14px;color:var(--muted);min-height:67px}
+.card-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-top:19px;
+  gap:10px;
+}
+.card-footer small {color:var(--muted)}
+.card-footer a {
+  color:var(--blue);
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+.card-footer a:hover {text-decoration:underline}
+.no-results {
+  text-align:center;
+  color:var(--muted);
+  padding:35px;
+  display:none;
+  grid-column:1/-1;
+}
 
-    .logo span {
-      color: #5dc5d7;
-    }
+.ad-section {padding:25px 0}
+.ad-placeholder {
+  border:1px dashed #b8c5d8;
+  border-radius:9px;
+  background:#f0f3f8;
+  color:#8490a3;
+  text-align:center;
+  padding:25px 15px;
+  font-size:13px;
+}
+.ad-placeholder strong {display:block;color:#64718a;margin-bottom:5px}
 
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 14px;
-    }
+.alternate {background:#edf2f9}
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.info-card {
+  background:white;
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:25px;
+}
+.info-icon {font-size:30px;margin-bottom:12px}
+.info-card h3 {color:var(--navy);margin-bottom:9px}
+.info-card p {color:var(--muted);font-size:14px}
 
-    nav a:hover {
-      color: #5dc5d7;
-    }
+.developer-box {
+  background:var(--navy);
+  color:white;
+  border-radius:15px;
+  padding:45px 30px;
+  text-align:center;
+}
+.developer-box h2 {font-size:30px;margin-bottom:12px}
+.developer-box p {
+  color:#d1dced;
+  max-width:650px;
+  margin:0 auto 23px;
+}
+.developer-box .btn-outline {margin-left:9px}
 
-    .hero {
-      background: linear-gradient(135deg, #101d3a, #203e70);
-      color: white;
-      text-align: center;
-      padding: 105px 20px 110px;
-    }
+.policy {
+  max-width:850px;
+  margin:auto;
+  color:var(--muted);
+  font-size:14px;
+}
+.policy h3 {color:var(--navy);margin:20px 0 7px}
 
-    .tag {
-      display: inline-block;
-      color: #8de4ef;
-      border: 1px solid #527eaa;
-      border-radius: 30px;
-      padding: 7px 16px;
-      font-size: 13px;
-      margin-bottom: 24px;
-    }
+footer {
+  background:var(--navy);
+  color:#c7d2e2;
+  padding:30px 15px;
+  text-align:center;
+  font-size:13px;
+}
+footer a {color:var(--cyan);text-decoration:none}
+.footer-links {margin-top:10px}
+.footer-links a {margin:0 9px}
 
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 58px);
-      line-height: 1.15;
-      max-width: 800px;
-      margin: 0 auto 20px;
-    }
-
-    .hero h1 span {
-      color: #5dc5d7;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 32px;
-      color: #d6e0f0;
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #5dc5d7;
-      color: #101d3a;
-      padding: 15px 28px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-      transition: 0.2s;
-    }
-
-    .button:hover {
-      background: #8de4ef;
-      transform: translateY(-2px);
-    }
-
-    .download-note {
-      margin-top: 17px;
-      color: #c4d2e5;
-      font-size: 13px;
-    }
-
-    section {
-      padding: 75px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      font-size: 32px;
-      color: #101d3a;
-      margin-bottom: 15px;
-    }
-
-    .section-description {
-      text-align: center;
-      color: #65718a;
-      max-width: 650px;
-      margin: 0 auto 42px;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .feature {
-      background: white;
-      padding: 28px;
-      border-radius: 12px;
-      border: 1px solid #e6ebf2;
-      box-shadow: 0 5px 20px rgba(16, 29, 58, 0.04);
-    }
-
-    .feature .icon {
-      font-size: 30px;
-      margin-bottom: 14px;
-    }
-
-    .feature h3 {
-      color: #101d3a;
-      margin-bottom: 9px;
-      font-size: 18px;
-    }
-
-    .feature p {
-      color: #68758d;
-      font-size: 14px;
-    }
-
-    .download-section {
-      background: #edf3fa;
-    }
-
-    .download-card {
-      background: white;
-      max-width: 700px;
-      margin: auto;
-      padding: 38px;
-      border-radius: 14px;
-      border: 1px solid #dfe7f1;
-      text-align: center;
-    }
-
-    .download-card h3 {
-      font-size: 25px;
-      color: #101d3a;
-      margin-bottom: 12px;
-    }
-
-    .download-details {
-      color: #64718a;
-      font-size: 14px;
-      margin: 20px 0 25px;
-    }
-
-    .notice {
-      background: #fff8e8;
-      border-left: 4px solid #e4a52b;
-      padding: 15px;
-      text-align: left;
-      color: #72541b;
-      font-size: 13px;
-      margin-top: 25px;
-      border-radius: 5px;
-    }
-
-    .privacy {
-      max-width: 800px;
-      margin: auto;
-      color: #59667e;
-      font-size: 14px;
-    }
-
-    .privacy h3 {
-      color: #101d3a;
-      margin: 22px 0 7px;
-    }
-
-    .privacy a {
-      color: #2457a5;
-    }
-
-    footer {
-      background: #101d3a;
-      color: #c5d0e0;
-      text-align: center;
-      padding: 28px 15px;
-      font-size: 13px;
-    }
-
-    footer a {
-      color: #5dc5d7;
-      text-decoration: none;
-    }
-
-    @media (max-width: 750px) {
-      nav {
-        flex-direction: column;
-      }
-
-      nav a {
-        margin: 0 9px;
-      }
-
-      .hero {
-        padding: 75px 18px;
-      }
-
-      .features {
-        grid-template-columns: 1fr;
-      }
-
-      section {
-        padding: 55px 0;
-      }
-
-      .download-card {
-        padding: 27px 20px;
-      }
-    }
-  </style>
+@media(max-width:800px) {
+  .software-grid,.info-grid {grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:580px) {
+  nav {flex-direction:column}
+  .nav-links {justify-content:center;gap:13px}
+  .hero {padding:70px 17px}
+  .software-grid,.info-grid {grid-template-columns:1fr}
+  section {padding:53px 0}
+  .developer-box .btn-outline {margin:12px 0 0}
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container">
-      <nav>
-        <div class="logo">Smart<span>Desk</span></div>
-        <div>
-          <a href="#features">Features</a>
-          <a href="#download">Download</a>
-          <a href="#privacy">Privacy</a>
-          <a href="#contact">Contact</a>
-        </div>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="container">
-        <div class="tag">FREE WINDOWS DESKTOP APPLICATION</div>
-        <h1>Invoicing made <span>simple.</span></h1>
-        <p>
-          Create, manage and print professional invoices with
-          SmartDesk Invoice Generator. A straightforward desktop
-          invoicing solution for your business.
-        </p>
-        <a class="button"
-           href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/download/v1.0.0/SmartDesk-Setup.exe">
-          Download for Windows
-        </a>
-        <div class="download-note">
-          Version 1.0.0 &nbsp; | &nbsp; Windows installer
-        </div>
+<header>
+  <div class="container">
+    <nav>
+      <div class="logo">Smart<span>Desk</span></div>
+      <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#software">Software</a>
+        <a href="#developers">Developers</a>
+        <a href="#advertise">Advertise</a>
+        <a href="#contact">Contact</a>
       </div>
-    </section>
+    </nav>
+  </div>
+</header>
 
-    <section id="features">
-      <div class="container">
-        <h2 class="section-title">Everything you need for invoicing</h2>
-        <p class="section-description">
-          Simple tools to help you prepare and manage your invoices
-          from your Windows computer.
-        </p>
+<main>
 
-        <div class="features">
-          <div class="feature">
-            <div class="icon">🧾</div>
-            <h3>Create Invoices</h3>
-            <p>Create and prepare invoices with an easy-to-use desktop interface.</p>
-          </div>
-
-          <div class="feature">
-            <div class="icon">📁</div>
-            <h3>Invoice History</h3>
-            <p>Keep your invoice records available on your own computer.</p>
-          </div>
-
-          <div class="feature">
-            <div class="icon">🖨️</div>
-            <h3>Print and PDF</h3>
-            <p>Print invoices or export them as PDF documents.</p>
-          </div>
-
-          <div class="feature">
-            <div class="icon">💻</div>
-            <h3>Windows Desktop App</h3>
-            <p>Install SmartDesk and use it directly from your Windows desktop.</p>
-          </div>
-
-          <div class="feature">
-            <div class="icon">🔒</div>
-            <h3>Local Storage</h3>
-            <p>Invoice records are stored locally on your computer, not in a SmartDesk cloud account.</p>
-          </div>
-
-          <div class="feature">
-            <div class="icon">✨</div>
-            <h3>Free to Use</h3>
-            <p>Download the current SmartDesk Invoice Generator release free of charge.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="download-section" id="download">
-      <div class="container">
-        <h2 class="section-title">Get SmartDesk</h2>
-        <p class="section-description">
-          Download the latest available Windows installer.
-        </p>
-
-        <div class="download-card">
-          <h3>SmartDesk Invoice Generator</h3>
-          <p>Version 1.0.0</p>
-
-          <div class="download-details">
-            Platform: Windows<br>
-            File: SmartDesk-Setup.exe<br>
-            Download size: Approximately 121 MB
-          </div>
-
-          <a class="button"
-             href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/download/v1.0.0/SmartDesk-Setup.exe">
-            Download Installer
-          </a>
-
-          <div class="notice">
-            <strong>Windows security notice:</strong>
-            This installer is not digitally signed. Windows may display
-            an unknown publisher or security warning when you run it.
-            Only install software you trust.
-          </div>
-
-          <p style="margin-top:20px;font-size:13px;color:#68758d;">
-            Downloads are hosted on GitHub Releases.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="privacy">
-      <div class="container">
-        <h2 class="section-title">Privacy</h2>
-        <p class="section-description">
-          Your invoice records are designed to remain on your computer.
-        </p>
-
-        <div class="privacy">
-          <h3>Local data storage</h3>
-          <p>
-            Invoice details, customer information and related records
-            entered into SmartDesk Invoice Generator are stored locally
-            on the user's computer. The application does not require
-            an account or cloud storage.
-          </p>
-
-          <h3>Data responsibility</h3>
-          <p>
-            Users are responsible for protecting their computers and
-            maintaining backups of their invoice records.
-          </p>
-
-          <h3>Privacy policy updates</h3>
-          <p>
-            This privacy information may be updated if the application's
-            features or data-handling practices change.
-          </p>
-
-          <h3>Questions?</h3>
-          <p>
-            Contact us at
-            <a href="mailto:tihardwork.2007@gmail.com">
-              tihardwork.2007@gmail.com
-            </a>.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" style="background:#edf3fa;">
-      <div class="container" style="text-align:center;">
-        <h2 class="section-title">Need help?</h2>
-        <p class="section-description">
-          For questions, feedback or support, get in touch with us.
-        </p>
-        <a class="button" href="mailto:tihardwork.2007@gmail.com">
-          Contact SmartDesk
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <p>© 2026 SmartDesk. All rights reserved.</p>
-    <p style="margin-top:8px;">
-      SmartDesk Invoice Generator
-      &nbsp; | &nbsp;
-      <a href="#privacy">Privacy</a>
-      &nbsp; | &nbsp;
-      <a href="mailto:tihardwork.2007@gmail.com">Contact</a>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="eyebrow">SOFTWARE DISCOVERY PLATFORM</div>
+    <h1>Discover software.<br><span>Work smarter.</span></h1>
+    <p>
+      Explore useful desktop applications and software tools.
+      Discover SmartDesk products and software published by
+      independent developers.
     </p>
-  </footer>
+    <div class="hero-actions">
+      <a href="#software" class="btn">Explore Software</a>
+      <a href="#developers" class="btn btn-outline">Submit Your Software</a>
+    </div>
+  </div>
+</section>
+
+<section id="software">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Explore Software</h2>
+      <p>Discover applications and tools for your everyday work.</p>
+    </div>
+
+    <div class="search-area">
+      <input class="search-box" id="softwareSearch"
+        type="search" placeholder="Search software by name or category...">
+    </div>
+
+    <div class="categories">
+      <button class="category active" data-category="all">All Software</button>
+      <button class="category" data-category="productivity">Productivity</button>
+      <button class="category" data-category="business">Business</button>
+      <button class="category" data-category="utilities">Utilities</button>
+      <button class="category" data-category="other">Other</button>
+    </div>
+
+    <div class="software-grid" id="softwareGrid">
+
+      <article class="software-card"
+        data-category="business productivity"
+        data-search="smartdesk invoice generator invoice billing business">
+        <div class="card-top">🧾</div>
+        <div class="card-body">
+          <div class="card-meta">
+            <span class="tag">SmartDesk Original</span>
+            <span class="tag featured">Available</span>
+          </div>
+          <h3>SmartDesk Invoice Generator</h3>
+          <p>
+            Create, manage and print professional invoices
+            with a simple Windows desktop application.
+          </p>
+          <div class="card-footer">
+            <small>Windows · Version 1.0.0</small>
+            <a href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/tag/v1.0.0">
+              View Details →
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <div class="no-results" id="noResults">
+        No matching software found. Try another search.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container ad-section">
+  <div class="ad-placeholder">
+    <strong>Advertisement</strong>
+    Advertising space may be available here in the future.
+  </div>
+</div>
+
+<section class="alternate" id="developers">
+  <div class="container">
+    <div class="section-heading">
+      <h2>For Software Developers</h2>
+      <p>Share your applications with people looking for useful software.</p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="info-icon">📤</div>
+        <h3>Submit Software</h3>
+        <p>Send your application information for consideration and review.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">🆓</div>
+        <h3>Free Listings</h3>
+        <p>Request a standard software listing without a listing fee.</p>
+      </div>
+      <div class="info-card">
+        <div class="info-icon">⭐</div>
+        <h3>Featured Listings</h3>
+        <p>Ask about paid featured placement and promotional opportunities.</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:30px">
+      <a class="btn" href="mailto:tihardwork.2007@gmail.com?subject=Software%20Submission%20Request">
+        Submit Your Software
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="advertise">
+  <div class="container">
+    <div class="developer-box">
+      <h2>Promote Your Software</h2>
+      <p>
+        Reach people discovering software on SmartDesk.
+        Contact us to discuss featured listings, homepage promotion
+        and advertising opportunities.
+      </p>
+      <a class="btn" href="mailto:tihardwork.2007@gmail.com?subject=SmartDesk%20Advertising%20Enquiry">
+        Advertising Enquiry
+      </a>
+      <a class="btn btn-outline" href="mailto:tihardwork.2007@gmail.com?subject=Featured%20Software%20Enquiry">
+        Featured Listing
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="alternate" id="privacy">
+  <div class="container">
+    <div class="section-heading">
+      <h2>About SmartDesk</h2>
+      <p>A place to discover software and useful digital tools.</p>
+    </div>
+    <div class="policy">
+      <h3>Software listings and reviews</h3>
+      <p>
+        Software submitted by independent developers is subject
+        to review before publication. A listing on SmartDesk does
+        not represent a guarantee or endorsement of every
+        application's security or performance. Users should
+        review software information and download only software
+        they trust.
+      </p>
+
+      <h3>Third-party downloads</h3>
+      <p>
+        Some software may be hosted on external developer websites
+        or third-party download services. Their websites and
+        privacy policies are governed by their respective owners.
+      </p>
+
+      <h3>SmartDesk Invoice Generator privacy</h3>
+      <p>
+        Invoice records entered into SmartDesk Invoice Generator
+        are stored locally on the user's computer. The application
+        does not require a SmartDesk account or cloud storage.
+      </p>
+
+      <h3>Advertising</h3>
+      <p>
+        SmartDesk may introduce third-party advertising and
+        sponsored listings in the future. Advertising and
+        sponsorship arrangements will be identified appropriately.
+        This website currently displays placeholder advertising
+        space; this does not mean an advertising service is active.
+      </p>
+
+      <h3>Contact</h3>
+      <p>
+        For privacy questions, software submissions or support,
+        contact
+        <a href="mailto:tihardwork.2007@gmail.com">
+          tihardwork.2007@gmail.com
+        </a>.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="section-heading">
+      <h2>Get in Touch</h2>
+      <p>Questions, feedback, software submissions or business enquiries?</p>
+      <a class="btn" href="mailto:tihardwork.2007@gmail.com">
+        Contact SmartDesk
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="logo">Smart<span>Desk</span></div>
+  <p style="margin-top:8px">
+    Discover software. Work smarter.
+  </p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#software">Software</a>
+    <a href="#developers">Developers</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p style="margin-top:18px">
+    © 2026 SmartDesk. All rights reserved.
+  </p>
+</footer>
+
+<script>
+const searchInput = document.getElementById("softwareSearch");
+const cards = Array.from(document.querySelectorAll(".software-card"));
+const categoryButtons = document.querySelectorAll(".category");
+const noResults = document.getElementById("noResults");
+
+let selectedCategory = "all";
+
+function filterSoftware() {
+  const query = searchInput.value.toLowerCase().trim();
+  let visibleCount = 0;
+
+  cards.forEach(card => {
+    const category = card.dataset.category || "";
+    const searchText = card.dataset.search || "";
+    const matchesCategory =
+      selectedCategory === "all" ||
+      category.split(" ").includes(selectedCategory);
+    const matchesSearch =
+      searchText.toLowerCase().includes(query);
+
+    const visible = matchesCategory && matchesSearch;
+    card.style.display = visible ? "" : "none";
+
+    if (visible) visibleCount++;
+  });
+
+  noResults.style.display = visibleCount === 0 ? "block" : "none";
+}
+
+searchInput.addEventListener("input", filterSoftware);
+
+categoryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    categoryButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    selectedCategory = button.dataset.category;
+    filterSoftware();
+  });
+});
+</script>
 
 </body>
 </html>
