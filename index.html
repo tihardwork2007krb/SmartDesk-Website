@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Download SmartDesk Invoice Generator, a free Windows desktop application for creating, managing and printing invoices.">
+  <meta name="theme-color" content="#101d3a">
+  <title>SmartDesk Invoice Generator | Official Website</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f7f9fc;
+      color: #17233d;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    header {
+      background: #101d3a;
+      color: white;
+      padding: 20px 0;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #5dc5d7;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 24px;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #5dc5d7;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #101d3a, #203e70);
+      color: white;
+      text-align: center;
+      padding: 105px 20px 110px;
+    }
+
+    .tag {
+      display: inline-block;
+      color: #8de4ef;
+      border: 1px solid #527eaa;
+      border-radius: 30px;
+      padding: 7px 16px;
+      font-size: 13px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 6vw, 58px);
+      line-height: 1.15;
+      max-width: 800px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span {
+      color: #5dc5d7;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 32px;
+      color: #d6e0f0;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #5dc5d7;
+      color: #101d3a;
+      padding: 15px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .button:hover {
+      background: #8de4ef;
+      transform: translateY(-2px);
+    }
+
+    .download-note {
+      margin-top: 17px;
+      color: #c4d2e5;
+      font-size: 13px;
+    }
+
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 32px;
+      color: #101d3a;
+      margin-bottom: 15px;
+    }
+
+    .section-description {
+      text-align: center;
+      color: #65718a;
+      max-width: 650px;
+      margin: 0 auto 42px;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .feature {
+      background: white;
+      padding: 28px;
+      border-radius: 12px;
+      border: 1px solid #e6ebf2;
+      box-shadow: 0 5px 20px rgba(16, 29, 58, 0.04);
+    }
+
+    .feature .icon {
+      font-size: 30px;
+      margin-bottom: 14px;
+    }
+
+    .feature h3 {
+      color: #101d3a;
+      margin-bottom: 9px;
+      font-size: 18px;
+    }
+
+    .feature p {
+      color: #68758d;
+      font-size: 14px;
+    }
+
+    .download-section {
+      background: #edf3fa;
+    }
+
+    .download-card {
+      background: white;
+      max-width: 700px;
+      margin: auto;
+      padding: 38px;
+      border-radius: 14px;
+      border: 1px solid #dfe7f1;
+      text-align: center;
+    }
+
+    .download-card h3 {
+      font-size: 25px;
+      color: #101d3a;
+      margin-bottom: 12px;
+    }
+
+    .download-details {
+      color: #64718a;
+      font-size: 14px;
+      margin: 20px 0 25px;
+    }
+
+    .notice {
+      background: #fff8e8;
+      border-left: 4px solid #e4a52b;
+      padding: 15px;
+      text-align: left;
+      color: #72541b;
+      font-size: 13px;
+      margin-top: 25px;
+      border-radius: 5px;
+    }
+
+    .privacy {
+      max-width: 800px;
+      margin: auto;
+      color: #59667e;
+      font-size: 14px;
+    }
+
+    .privacy h3 {
+      color: #101d3a;
+      margin: 22px 0 7px;
+    }
+
+    .privacy a {
+      color: #2457a5;
+    }
+
+    footer {
+      background: #101d3a;
+      color: #c5d0e0;
+      text-align: center;
+      padding: 28px 15px;
+      font-size: 13px;
+    }
+
+    footer a {
+      color: #5dc5d7;
+      text-decoration: none;
+    }
+
+    @media (max-width: 750px) {
+      nav {
+        flex-direction: column;
+      }
+
+      nav a {
+        margin: 0 9px;
+      }
+
+      .hero {
+        padding: 75px 18px;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 55px 0;
+      }
+
+      .download-card {
+        padding: 27px 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Smart<span>Desk</span></div>
+        <div>
+          <a href="#features">Features</a>
+          <a href="#download">Download</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="tag">FREE WINDOWS DESKTOP APPLICATION</div>
+        <h1>Invoicing made <span>simple.</span></h1>
+        <p>
+          Create, manage and print professional invoices with
+          SmartDesk Invoice Generator. A straightforward desktop
+          invoicing solution for your business.
+        </p>
+        <a class="button"
+           href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/download/v1.0.0/SmartDesk-Setup.exe">
+          Download for Windows
+        </a>
+        <div class="download-note">
+          Version 1.0.0 &nbsp; | &nbsp; Windows installer
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <h2 class="section-title">Everything you need for invoicing</h2>
+        <p class="section-description">
+          Simple tools to help you prepare and manage your invoices
+          from your Windows computer.
+        </p>
+
+        <div class="features">
+          <div class="feature">
+            <div class="icon">🧾</div>
+            <h3>Create Invoices</h3>
+            <p>Create and prepare invoices with an easy-to-use desktop interface.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">📁</div>
+            <h3>Invoice History</h3>
+            <p>Keep your invoice records available on your own computer.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🖨️</div>
+            <h3>Print and PDF</h3>
+            <p>Print invoices or export them as PDF documents.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">💻</div>
+            <h3>Windows Desktop App</h3>
+            <p>Install SmartDesk and use it directly from your Windows desktop.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">🔒</div>
+            <h3>Local Storage</h3>
+            <p>Invoice records are stored locally on your computer, not in a SmartDesk cloud account.</p>
+          </div>
+
+          <div class="feature">
+            <div class="icon">✨</div>
+            <h3>Free to Use</h3>
+            <p>Download the current SmartDesk Invoice Generator release free of charge.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="download-section" id="download">
+      <div class="container">
+        <h2 class="section-title">Get SmartDesk</h2>
+        <p class="section-description">
+          Download the latest available Windows installer.
+        </p>
+
+        <div class="download-card">
+          <h3>SmartDesk Invoice Generator</h3>
+          <p>Version 1.0.0</p>
+
+          <div class="download-details">
+            Platform: Windows<br>
+            File: SmartDesk-Setup.exe<br>
+            Download size: Approximately 121 MB
+          </div>
+
+          <a class="button"
+             href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/download/v1.0.0/SmartDesk-Setup.exe">
+            Download Installer
+          </a>
+
+          <div class="notice">
+            <strong>Windows security notice:</strong>
+            This installer is not digitally signed. Windows may display
+            an unknown publisher or security warning when you run it.
+            Only install software you trust.
+          </div>
+
+          <p style="margin-top:20px;font-size:13px;color:#68758d;">
+            Downloads are hosted on GitHub Releases.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container">
+        <h2 class="section-title">Privacy</h2>
+        <p class="section-description">
+          Your invoice records are designed to remain on your computer.
+        </p>
+
+        <div class="privacy">
+          <h3>Local data storage</h3>
+          <p>
+            Invoice details, customer information and related records
+            entered into SmartDesk Invoice Generator are stored locally
+            on the user's computer. The application does not require
+            an account or cloud storage.
+          </p>
+
+          <h3>Data responsibility</h3>
+          <p>
+            Users are responsible for protecting their computers and
+            maintaining backups of their invoice records.
+          </p>
+
+          <h3>Privacy policy updates</h3>
+          <p>
+            This privacy information may be updated if the application's
+            features or data-handling practices change.
+          </p>
+
+          <h3>Questions?</h3>
+          <p>
+            Contact us at
+            <a href="mailto:tihardwork.2007@gmail.com">
+              tihardwork.2007@gmail.com
+            </a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="background:#edf3fa;">
+      <div class="container" style="text-align:center;">
+        <h2 class="section-title">Need help?</h2>
+        <p class="section-description">
+          For questions, feedback or support, get in touch with us.
+        </p>
+        <a class="button" href="mailto:tihardwork.2007@gmail.com">
+          Contact SmartDesk
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 SmartDesk. All rights reserved.</p>
+    <p style="margin-top:8px;">
+      SmartDesk Invoice Generator
+      &nbsp; | &nbsp;
+      <a href="#privacy">Privacy</a>
+      &nbsp; | &nbsp;
+      <a href="mailto:tihardwork.2007@gmail.com">Contact</a>
+    </p>
+  </footer>
+
+</body>
+</html>
