@@ -370,7 +370,7 @@ footer a {color:var(--cyan);text-decoration:none}
           </p>
           <div class="card-footer">
             <small>Windows · Version 1.0.0</small>
-            <a href="https://github.com/tihardwork2007krb/SmartDesk-Downloads/releases/tag/v1.0.0">
+            <a href="software.html">
               View Details →
             </a>
           </div>
@@ -527,44 +527,57 @@ footer a {color:var(--cyan);text-decoration:none}
 </footer>
 
 <script>
-const searchInput = document.getElementById("softwareSearch");
-const cards = Array.from(document.querySelectorAll(".software-card"));
-const categoryButtons = document.querySelectorAll(".category");
-const noResults = document.getElementById("noResults");
+document.addEventListener("DOMContentLoaded", function () {
+  const searchInput = document.getElementById("softwareSearch");
+  const cards = document.querySelectorAll(".software-card");
+  const categoryButtons = document.querySelectorAll(".category");
+  const noResults = document.getElementById("noResults");
 
-let selectedCategory = "all";
+  let selectedCategory = "all";
 
-function filterSoftware() {
-  const query = searchInput.value.toLowerCase().trim();
-  let visibleCount = 0;
+  function filterSoftware() {
+    const query = searchInput.value.trim().toLowerCase();
+    let visibleCount = 0;
 
-  cards.forEach(card => {
-    const category = card.dataset.category || "";
-    const searchText = card.dataset.search || "";
-    const matchesCategory =
-      selectedCategory === "all" ||
-      category.split(" ").includes(selectedCategory);
-    const matchesSearch =
-      searchText.toLowerCase().includes(query);
+    cards.forEach(function (card) {
+      const categories = (card.dataset.category || "").toLowerCase().split(/\s+/);
+      const searchText = (
+        card.dataset.search + " " + card.textContent
+      ).toLowerCase();
 
-    const visible = matchesCategory && matchesSearch;
-    card.style.display = visible ? "" : "none";
+      const categoryMatch =
+        selectedCategory === "all" ||
+        categories.includes(selectedCategory);
 
-    if (visible) visibleCount++;
+      const searchMatch = searchText.includes(query);
+      const showCard = categoryMatch && searchMatch;
+
+      card.style.display = showCard ? "" : "none";
+
+      if (showCard) {
+        visibleCount++;
+      }
+    });
+
+    noResults.style.display =
+      visibleCount === 0 ? "block" : "none";
+  }
+
+  searchInput.addEventListener("input", filterSoftware);
+
+  categoryButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      categoryButtons.forEach(function (item) {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      selectedCategory = button.dataset.category;
+      filterSoftware();
+    });
   });
 
-  noResults.style.display = visibleCount === 0 ? "block" : "none";
-}
-
-searchInput.addEventListener("input", filterSoftware);
-
-categoryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    categoryButtons.forEach(item => item.classList.remove("active"));
-    button.classList.add("active");
-    selectedCategory = button.dataset.category;
-    filterSoftware();
-  });
+  filterSoftware();
 });
 </script>
 
