@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Developer Dashboard | SmartDesk</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #17233c;
+    }
+    header {
+      background: #101d36;
+      color: white;
+      padding: 18px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+    header a {
+      color: white;
+      text-decoration: none;
+      font-size: 22px;
+      font-weight: bold;
+    }
+    header button {
+      background: #fff;
+      color: #173d78;
+      border: 0;
+      border-radius: 6px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    main {
+      max-width: 950px;
+      margin: 35px auto;
+      padding: 0 18px;
+    }
+    .panel {
+      background: white;
+      padding: 25px;
+      margin-bottom: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0,0,0,.05);
+    }
+    h1, h2 { margin-top: 0; }
+    h1 { font-size: 28px; }
+    h2 { font-size: 21px; }
+    p { color: #667085; line-height: 1.5; }
+    label {
+      display: block;
+      margin: 17px 0 7px;
+      font-weight: bold;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd3df;
+      border-radius: 7px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+    textarea { min-height: 100px; resize: vertical; }
+    .primary {
+      margin-top: 20px;
+      padding: 13px 20px;
+      border: 0;
+      border-radius: 7px;
+      background: #173d78;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .message { margin-top: 15px; font-size: 14px; }
+    .submission {
+      border: 1px solid #e0e5ed;
+      border-radius: 8px;
+      padding: 16px;
+      margin-top: 14px;
+    }
+    .submission h3 { margin: 0 0 8px; }
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #fff2d6;
+      color: #875600;
+      font-size: 12px;
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+    .status.approved { background: #e1f6e9; color: #176b38; }
+    .status.rejected { background: #ffe4e4; color: #a32222; }
+    .empty { color: #667085; padding: 15px 0; }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #667085;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">SmartDesk</a>
+  <button id="logoutButton" type="button">Logout</button>
+</header>
+
+<main>
+  <section class="panel">
+    <h1>Developer Dashboard</h1>
+    <p>Welcome, <strong id="developerName">Loading...</strong></p>
+    <p id="developerEmail"></p>
+    <p>Submit your software below. All submissions are reviewed before publication.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Submit Your Software</h2>
+
+    <form id="softwareForm">
+      <label for="softwareName">Software Name</label>
+      <input id="softwareName" type="text" maxlength="100" required
+        placeholder="Enter software name">
+
+      <label for="description">Description</label>
+      <textarea id="description" maxlength="2000" required
+        placeholder="Describe what your software does"></textarea>
+
+      <label for="version">Version</label>
+      <input id="version" type="text" maxlength="30" required
+        placeholder="Example: 1.0.0">
+
+      <label for="category">Category</label>
+      <select id="category" required>
+        <option value="">Select category</option>
+        <option value="Productivity">Productivity</option>
+        <option value="Business">Business</option>
+        <option value="Utilities">Utilities</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label for="downloadURL">Software Download URL</label>
+      <input id="downloadURL" type="url" required
+        placeholder="https://example.com/download">
+
+      <button class="primary" id="submitButton" type="submit">
+        Submit for Review
+      </button>
+
+      <div id="formMessage" class="message" role="status"></div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <h2>My Software Submissions</h2>
+    <div id="submissionList">
+      <p class="empty">Loading your submissions...</p>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 SmartDesk. All rights reserved.</footer>
+
+<script type="module">
+  import { auth, db } from "./firebase.js";
+
+  import {
+    onAuthStateChanged,
+    signOut
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
+  import {
+    collection,
+    addDoc,
+    query,
+    where,
+    onSnapshot,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+  const developerName = document.getElementById("developerName");
+  const developerEmail = document.getElementById("developerEmail");
+  const form = document.getElementById("softwareForm");
+  const formMessage = document.getElementById("formMessage");
+  const submitButton = document.getElementById("submitButton");
+  const submissionList = document.getElementById("submissionList");
+
+  let currentUser = null;
+  let stopListening = null;
+
+  onAuthStateChanged(auth, function(user) {
+    if (!user) {
+      window.location.href = "login.html";
+      return;
+    }
+
+    currentUser = user;
+
+    developerName.textContent = user.displayName || "Developer";
+    developerEmail.textContent = user.email || "";
+
+    if (stopListening) stopListening();
+
+    const submissionsQuery = query(
+      collection(db, "softwareSubmissions"),
+      where("developerId", "==", user.uid)
+    );
+
+    stopListening = onSnapshot(submissionsQuery, function(snapshot) {
+      submissionList.replaceChildren();
+
+      if (snapshot.empty) {
+        submissionList.innerHTML =
+          '<p class="empty">You have not submitted any software yet.</p>';
+        return;
+      }
+
+      const entries = snapshot.docs.map(function(item) {
+        return { id: item.id, ...item.data() };
+      });
+
+      entries.sort(function(a, b) {
+        const aTime = a.createdAt?.toMillis?.() || 0;
+        const bTime = b.createdAt?.toMillis?.() || 0;
+        return bTime - aTime;
+      });
+
+      entries.forEach(function(item) {
+        const card = document.createElement("div");
+        card.className = "submission";
+
+        const heading = document.createElement("h3");
+        heading.textContent = item.softwareName || "Untitled software";
+
+        const details = document.createElement("p");
+        details.textContent =
+          "Version: " + (item.version || "-") +
+          " | Category: " + (item.category || "-");
+
+        const status = document.createElement("span");
+        status.className = "status " +
+          (["approved", "rejected"].includes(item.status)
+            ? item.status : "");
+        status.textContent = item.status || "pending";
+
+        card.append(heading, details, status);
+
+        if (item.status === "rejected" && item.reviewNote) {
+          const note = document.createElement("p");
+          note.textContent = "Review note: " + item.reviewNote;
+          card.appendChild(note);
+        }
+
+        submissionList.appendChild(card);
+      });
+    }, function(error) {
+      console.error(error);
+      submissionList.textContent =
+        "Could not load submissions. Please refresh the page.";
+    });
+  });
+
+  form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    if (!currentUser) return;
+
+    const softwareName =
+      document.getElementById("softwareName").value.trim();
+    const description =
+      document.getElementById("description").value.trim();
+    const version =
+      document.getElementById("version").value.trim();
+    const category =
+      document.getElementById("category").value;
+    const downloadURL =
+      document.getElementById("downloadURL").value.trim();
+
+    try {
+      const parsedURL = new URL(downloadURL);
+      if (parsedURL.protocol !== "https:") {
+        throw new Error("Please provide a secure HTTPS download URL.");
+      }
+    } catch (error) {
+      formMessage.textContent =
+        error.message || "Please enter a valid HTTPS download URL.";
+      formMessage.style.color = "red";
+      return;
+    }
+
+    submitButton.disabled = true;
+    submitButton.textContent = "Submitting...";
+    formMessage.textContent = "";
+
+    try {
+      await addDoc(collection(db, "softwareSubmissions"), {
+        softwareName,
+        description,
+        version,
+        category,
+        downloadURL,
+        developerId: currentUser.uid,
+        developerEmail: currentUser.email,
+        status: "pending",
+        createdAt: serverTimestamp()
+      });
+
+      form.reset();
+      formMessage.textContent =
+        "Your software has been submitted for review.";
+      formMessage.style.color = "green";
+
+    } catch (error) {
+      console.error(error);
+      formMessage.textContent =
+        "Submission failed. Please try again.";
+      formMessage.style.color = "red";
+    }
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit for Review";
+  });
+
+  document.getElementById("logoutButton").addEventListener(
+    "click", async function() {
+      await signOut(auth);
+      window.location.href = "login.html";
+    }
+  );
+</script>
+
+</body>
+</html>
