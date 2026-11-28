@@ -293,6 +293,50 @@ footer a {color:var(--cyan);text-decoration:none}
   .software-grid,.info-grid {grid-template-columns:1fr}
   section {padding:53px 0}
   .developer-box .btn-outline {margin:12px 0 0}
+  
+.contact-form {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(16,29,58,.05);
+}
+
+.contact-form label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--blue);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  margin-bottom: 18px;
+}
+
+.contact-form button {
+  width: 100%;
+}
+
 }
 </style>
 </head>
@@ -316,19 +360,42 @@ footer a {color:var(--cyan);text-decoration:none}
 
 <main>
 
-<section class="hero" id="home">
+
+<section id="contact">
   <div class="container">
-    <div class="eyebrow">SOFTWARE DISCOVERY PLATFORM</div>
-    <h1>Discover software.<br><span>Work smarter.</span></h1>
-    <p>
-      Explore useful desktop applications and software tools.
-      Discover SmartDesk products and software published by
-      independent developers.
-    </p>
-    <div class="hero-actions">
-      <a href="#software" class="btn">Explore Software</a>
-      <a href="#developers" class="btn btn-outline">Submit Your Software</a>
+    <div class="section-heading">
+      <h2>Get in Touch</h2>
+      <p>Questions, feedback, software submissions or business enquiries?</p>
     </div>
+
+    <form class="contact-form"
+      action="https://formsubmit.co/contact@smartdesksoftware.com"
+      method="POST">
+
+      <input type="hidden" name="_subject"
+        value="New message from SmartDesk Software">
+
+      <input type="hidden" name="_template" value="table">
+
+      <label for="contactName">Your Name</label>
+      <input type="text" id="contactName" name="name"
+        placeholder="Enter your name" required>
+
+      <label for="contactEmail">Your Email</label>
+      <input type="email" id="contactEmail" name="email"
+        placeholder="Enter your email address" required>
+
+      <label for="contactSubject">Subject</label>
+      <input type="text" id="contactSubject" name="subject"
+        placeholder="Enter subject" required>
+
+      <label for="contactMessage">Your Message</label>
+      <textarea id="contactMessage" name="message"
+        rows="6" placeholder="Write your message here..."
+        required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
   </div>
 </section>
 
