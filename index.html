@@ -320,43 +320,6 @@ footer a {color:var(--cyan);text-decoration:none}
 <main>
 
 
-<section id="contact">
-  <div class="container">
-    <div class="section-heading">
-      <h2>Get in Touch</h2>
-      <p>Questions, feedback, software submissions or business enquiries?</p>
-    </div>
-
-    <form class="contact-form"
-      action="https://formsubmit.co/contact@smartdesksoftware.com"
-      method="POST">
-
-      <input type="hidden" name="_subject"
-        value="New message from SmartDesk Software">
-
-      <input type="hidden" name="_template" value="table">
-
-      <label for="contactName">Your Name</label>
-      <input type="text" id="contactName" name="name"
-        placeholder="Enter your name" required>
-
-      <label for="contactEmail">Your Email</label>
-      <input type="email" id="contactEmail" name="email"
-        placeholder="Enter your email address" required>
-
-      <label for="contactSubject">Subject</label>
-      <input type="text" id="contactSubject" name="subject"
-        placeholder="Enter subject" required>
-
-      <label for="contactMessage">Your Message</label>
-      <textarea id="contactMessage" name="message"
-        rows="6" placeholder="Write your message here..."
-        required></textarea>
-
-      <button type="submit" class="btn">Send Message</button>
-    </form>
-  </div>
-</section>
 
 <section id="software">
   <div class="container">
@@ -524,18 +487,44 @@ footer a {color:var(--cyan);text-decoration:none}
   </div>
 </section>
 
-<section id="contact">
+
+  <section id="contact">
   <div class="container">
     <div class="section-heading">
       <h2>Get in Touch</h2>
       <p>Questions, feedback, software submissions or business enquiries?</p>
-      <a class="btn" href="mailto:contact@smartdesksoftware.com">
-        Contact SmartDesk
-      </a>
     </div>
+
+    <form class="contact-form"
+      action="https://formsubmit.co/contact@smartdesksoftware.com"
+      method="POST">
+
+      <input type="hidden" name="_subject"
+        value="New message from SmartDesk Software">
+
+      <input type="hidden" name="_template" value="table">
+
+      <label for="contactName">Your Name</label>
+      <input type="text" id="contactName" name="name"
+        placeholder="Enter your name" required>
+
+      <label for="contactEmail">Your Email</label>
+      <input type="email" id="contactEmail" name="email"
+        placeholder="Enter your email address" required>
+
+      <label for="contactSubject">Subject</label>
+      <input type="text" id="contactSubject" name="subject"
+        placeholder="Enter subject" required>
+
+      <label for="contactMessage">Your Message</label>
+      <textarea id="contactMessage" name="message"
+        rows="6" placeholder="Write your message here..."
+        required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
   </div>
 </section>
-
 </main>
 
 <footer>
