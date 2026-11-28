@@ -296,6 +296,55 @@ footer a {color:var(--cyan);text-decoration:none}
   
  }
 
+/* Contact Form */
+.contact-form {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 30px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(16,29,58,.05);
+}
+
+.contact-form label {
+  display: block;
+  margin: 14px 0 6px;
+  color: var(--navy);
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--blue);
+}
+
+.contact-form textarea {
+  resize: vertical;
+  margin-bottom: 18px;
+}
+
+.contact-form button {
+  width: 100%;
+}
+
+/* Keep Contact visible below sticky navigation */
+#contact {
+  scroll-margin-top: 100px;
+}
+
 
 </style>
 </head>
@@ -406,10 +455,7 @@ footer a {color:var(--cyan);text-decoration:none}
     </div>
 
     <div style="text-align:center;margin-top:30px">
-      <a class="btn"
-   href="https://mail.google.com/mail/?view=cm&fs=1&to=contact@smartdesksoftware.com"
-   target="_blank"
-   rel="noopener">
+      <a class="btn" href="#contact">
   Contact SmartDesk
 </a>
     </div>
@@ -529,65 +575,23 @@ footer a {color:var(--cyan);text-decoration:none}
 
 <footer>
   <div class="logo">Smart<span>Desk</span></div>
+
   <p style="margin-top:8px">
     Discover software. Work smarter.
   </p>
+
   <div class="footer-links">
-    <a href="#home">Home</a>
     <a href="#software">Software</a>
     <a href="#developers">Developers</a>
     <a href="privacy.html">Privacy</a>
     <a href="terms.html">Terms</a>
     <a href="#contact">Contact</a>
   </div>
+
   <p style="margin-top:18px">
     © 2026 SmartDesk. All rights reserved.
   </p>
-  .contact-form {
-  max-width: 650px;
-  margin: 0 auto;
-  padding: 30px;
-  background: white;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 8px 25px rgba(16,29,58,.05);
-}
-
-.contact-form label {
-  display: block;
-  margin: 14px 0 6px;
-  color: var(--navy);
-  font-weight: bold;
-  font-size: 14px;
-}
-
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  padding: 13px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  font: inherit;
-  font-size: 14px;
-  outline: none;
-}
-
-.contact-form input:focus,
-.contact-form textarea:focus {
-  border-color: var(--blue);
-}
-
-.contact-form textarea {
-  resize: vertical;
-  margin-bottom: 18px;
-}
-
-.contact-form button {
-  width: 100%;
-}
-
 </footer>
-
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const searchInput = document.getElementById("softwareSearch");
